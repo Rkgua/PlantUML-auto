@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
+<title>PlantUML Auto · 本地画板</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.6 system-ui, sans-serif; background: #f5f7fa; color: #182840; }
+  main { max-width: 1380px; margin: auto; padding: clamp(14px, 4vw, 58px); }
+  header, nav, label { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header, nav { justify-content: space-between; }
+  header { margin-bottom: 24px; }
+  h1 { font-size: 22px; letter-spacing: -.6px; margin: 0; }
+  h1 span { font-weight: 450; color: #64748b; margin-left: 12px; font-size: 17px; }
+  small { font-size: 13px; color: #47617a; }
+  small::before { content: ""; display: inline-block; width: 8px; height: 8px; background: #209372; border-radius: 50%; margin-right: 8px; }
+  article { display: grid; grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr); gap: 18px; }
+  section { display: flex; flex-direction: column; border: 1px solid #dce3ef; background: white; border-radius: 12px; overflow: hidden; }
+  nav { padding: 8px 12px; border-bottom: 1px solid #dce3ef; }
+  select, button { font: inherit; background: white; color: inherit; border: 1px solid #dce3ef; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+  button { color: white; background: #174b90; border-color: #174b90; }
+  button:hover { background: #11396e; }
+  textarea { flex: 1; min-height: 300px; width: 100%; resize: vertical; padding: 18px; border: none; font: 14px/1.75 Consolas, monospace; color: #213550; }
+  textarea:focus-visible { outline: 2px solid #619bee; outline-offset: -2px; }
+  [data-plantuml-auto-card] { margin: 0; }
+  [data-plantuml-auto-card]::part(viewport) { block-size: clamp(390px, 65vh, 610px); }
+  #status { padding: 16px; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { article { grid-template-columns: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>PlantUML Auto<span>本地画板</span></h1><small>源码仅在本页渲染</small></header>
+  <article>
+    <section>
+      <nav>
+        <label>示例<select id="example"><option>用例图</option><option>时序图</option><option>类图</option></select></label>
+        <button id="draw" title="Ctrl / ⌘ + Enter">渲染图表</button>
+      </nav>
+      <textarea id="source" aria-label="PlantUML 源码" spellcheck="false" maxlength="24000"></textarea>
+    </section>
+    <div><div id="status" role="status">正在加载引擎…</div></div>
+  </article>
+</main>
+<script src="viz-global.js"></script>
+<script src="themes.js"></script>
+<script src="renderer.js"></script>
+<script src="playground.js"></script>
+</body>
+</html>

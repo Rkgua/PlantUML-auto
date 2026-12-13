@@ -1,0 +1,29 @@
+{
+  "name": "plantuml-auto",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "View PlantUML diagrams inline in AI chats and copy them as PNG.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node apps/mcp-server/index.js",
+    "mcp": "node apps/mcp-server/stdio.js",
+    "test:mcp": "node --test tests/mcp.test.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser.test.mjs tests/sites.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@plantuml/core": "1.2026.10",
+    "playwright": "1.65.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@codemirror/view": "6.44.2",
+    "esbuild": "0.28.2"
+  }
+}

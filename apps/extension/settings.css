@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+body { min-width: 310px; margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 390px; margin: auto; padding: 20px; }
+h1 { font-size: 18px; margin: 0 0 18px; }
+form { display: grid; gap: 9px; }
+.toggle { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+input[type="checkbox"] { margin: 0; }
+input[type="url"], select, button { font: inherit; border: 1px solid GrayText; border-radius: 7px; padding: 7px 9px; }
+button { justify-self: start; cursor: pointer; background: #225bcf; color: white; border-color: #225bcf; }
+p { margin: 0; font-size: 12px; line-height: 1.5; }
+#status:empty { display: none; }
+.sites { margin: 15px 0 0; padding: 8px 10px; border: 1px solid GrayText; border-radius: 7px; }
+.sites .toggle { margin-top: 7px; margin-bottom: 0; }
+#site-status { margin-top: 6px; }
+#site-status:empty { display: none; }
+.diagnostics { margin-top: 16px; border-top: 1px solid GrayText; padding-top: 12px; }
+.diagnostics button { background: transparent; color: CanvasText; border-color: GrayText; }
+#tab-status { white-space: pre-line; margin-top: 8px; }
+#tab-status:empty { display: none; }
+#reload-tab { margin-top: 8px; }

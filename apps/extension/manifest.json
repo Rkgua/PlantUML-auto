@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "PlantUML Auto · AI 图表",
+  "version": "0.4.0",
+  "description": "在 ChatGPT、DeepSeek、千问和 Gemini 的回复中识别 PlantUML，支持缩放、全屏、下载和复制图片。",
+  "minimum_chrome_version": "124",
+  "permissions": ["storage", "offscreen", "clipboardWrite", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "action": { "default_popup": "settings.html" },
+  "options_ui": { "page": "settings.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+    "js": ["editor-page.js"],
+    "world": "MAIN",
+    "run_at": "document_start"
+  }, {
+    "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "sandbox": { "pages": ["plantuml.html"] },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:"
+  }
+}
